@@ -30,6 +30,7 @@ const routes = [
   { path: '/profiel/:id(\\d+)', component: () => import('./views/Profile.vue'), props: true, meta: { role: 'user', title: 'Profiel' } },
   { path: '/meldingen', component: () => import('./views/Tickets.vue'), meta: { role: 'user', title: 'Meldingen' } },
   { path: '/meldingen/:id(\\d+)', component: () => import('./views/TicketDetail.vue'), props: true, meta: { role: 'user', title: 'Melding' } },
+  { path: '/ereleden', component: () => import('./views/Ereleden.vue'), meta: { role: 'user', title: 'Ereleden' } },
   { path: '/account', component: () => import('./views/Account.vue'), meta: { role: 'user', title: 'Mijn account' } },
   { path: '/inloggen', component: () => import('./views/Login.vue'), meta: { title: 'Inloggen' } },
   { path: '/aanmelden', component: () => import('./views/Register.vue'), meta: { title: 'Aanmelden' } },

@@ -51,6 +51,7 @@ async function logout() {
       <nav id="hoofdmenu" :class="{ open: menuOpen }">
         <RouterLink v-if="auth.user" to="/columns">Columns</RouterLink>
         <RouterLink v-if="auth.user" to="/profielen">Wie is wie</RouterLink>
+        <RouterLink v-if="auth.user" to="/ereleden">Ereleden</RouterLink>
         <RouterLink to="/over-ons">Over ons</RouterLink>
         <!-- Alleen editors en admins; binnenin per item de eigen rechten. -->
         <details v-if="auth.can('editor')" ref="bestuur" class="group" @keydown.esc="bestuur.open = false">

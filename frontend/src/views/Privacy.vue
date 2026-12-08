@@ -35,6 +35,12 @@ import { SITE } from '../site'
             <td>Tot je je account verwijdert of een admin dat doet.</td>
           </tr>
           <tr>
+            <td><strong>Ereleden</strong></td>
+            <td>Naam, datum van benoeming, waarom iemand erelid is, en eventueel een foto (verkleind, zonder metadata). Ingevoerd door admins.</td>
+            <td>Om ereleden van de TTT te eren. Alleen ingelogde leden zien de lijst.</td>
+            <td>Tot een admin het erelid van de lijst haalt. Wil je zelf niet (meer) op de lijst? Mail het bestuur.</td>
+          </tr>
+          <tr>
             <td><strong>Je profiel</strong></td>
             <td>Als je die zelf invult: een profielfoto (verkleind, zonder locatie- of andere metadata) en een korte tekst over jezelf.</td>
             <td>Zodat leden elkaar herkennen.</td>

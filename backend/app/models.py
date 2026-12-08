@@ -270,3 +270,24 @@ class TicketMessage(Base):
 
     ticket: Mapped[Ticket] = relationship(back_populates="messages")
     author: Mapped[User | None] = relationship()
+
+
+class HonoraryMember(Base):
+    """Erelid: alleen zichtbaar voor ingelogde leden, beheerd door admins."""
+
+    __tablename__ = "honorary_members"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(80))
+    appointed_on: Mapped[date | None] = mapped_column(Date)
+    reason: Mapped[str] = mapped_column(Text)
+    # Foto als vierkante WebP, net als profielfoto's.
+    photo: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
+    photo_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+    @property
+    def photo_url(self) -> str | None:
+        if self.photo_updated_at is None:
+            return None
+        return f"/api/ereleden/{self.id}/foto?v={int(self.photo_updated_at.timestamp())}"

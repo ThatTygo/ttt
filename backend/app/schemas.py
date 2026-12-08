@@ -424,3 +424,23 @@ class TicketOut(TicketSummary):
     closed_at: datetime | None
     messages: list[TicketMessageOut]
     can_reply: bool
+
+
+# --- Ereleden ------------------------------------------------------------
+
+
+class HonoraryMemberIn(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    appointed_on: date | None = None
+    reason: str = Field(min_length=1, max_length=3000)
+
+    # "before": eerst spaties weg, dan pas de lengte controleren.
+    _s = field_validator("name", "reason", mode="before")(_strip)
+
+
+class HonoraryMemberOut(Orm):
+    id: int
+    name: str
+    appointed_on: date | None
+    reason: str
+    photo_url: str | None
