@@ -42,6 +42,18 @@ def _to_avatar(data: bytes) -> bytes:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Dit bestand is geen (bruikbare) afbeelding.")
 
 
+async def read_photo(request: Request) -> bytes:
+    """Leest een geüploade foto en geeft hem terug als vierkante WebP."""
+    if not request.headers.get("content-type", "").startswith("image/"):
+        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Upload een afbeelding (JPG, PNG, WebP of GIF).")
+    data = bytearray()
+    async for chunk in request.stream():
+        data += chunk
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "De foto is te groot (maximaal 8 MB).")
+    return await run_in_threadpool(_to_avatar, bytes(data))
+
+
 @router.get("/profiles", response_model=list[schemas.ProfileOut])
 def list_profiles(_: User = Depends(current_user), db: DbSession = Depends(get_db)):
     return db.scalars(select(User).where(User.status == "approved").order_by(User.name)).all()
@@ -67,14 +79,7 @@ def get_avatar(user_id: int, _: User = Depends(current_user), db: DbSession = De
 
 @router.put("/account/avatar", response_model=schemas.UserOut)
 async def upload_avatar(request: Request, user: User = Depends(current_user), db: DbSession = Depends(get_db)):
-    if not request.headers.get("content-type", "").startswith("image/"):
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Upload een afbeelding (JPG, PNG, WebP of GIF).")
-    data = bytearray()
-    async for chunk in request.stream():
-        data += chunk
-        if len(data) > MAX_UPLOAD_BYTES:
-            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "De foto is te groot (maximaal 8 MB).")
-    image = await run_in_threadpool(_to_avatar, bytes(data))
+    image = await read_photo(request)
     avatar = db.get(Avatar, user.id)
     if avatar is None:
         db.add(Avatar(user_id=user.id, image=image))

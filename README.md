@@ -30,6 +30,10 @@ Iedere ingelogde gebruiker kan met de knop **Melden** (rechtsonder op elke pagin
 
 Als mail aanstaat (zie Pimpy) krijgen admins een mail bij een nieuwe melding, en de melder bij een antwoord of statuswijziging.
 
+## Ereleden
+
+Onder **Ereleden** staat de eregalerij: naam, datum van benoeming, waarom en optioneel een foto. Alleen zichtbaar voor ingelogde leden; admins voegen ereleden toe, bewerken en verwijderen ze op dezelfde pagina.
+
 ## Pimpy
 
 Naar het voorbeeld van Pimpy in [viaduct](https://gitlab.com/studieverenigingvia/viaduct). Admins maken onder **Pimpy → Groepen** groepen aan (bijv. Bestuur) en kiezen de leden (editors en admins). Per groep voer je notulen in; regels in hoofdletters worden automatisch verwerkt:
